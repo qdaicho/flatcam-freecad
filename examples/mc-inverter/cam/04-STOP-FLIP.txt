@@ -1,0 +1,7 @@
+STOP after all three component drill files. Keep XY zero fixed.
+Mark the left scrap edge with ink. Flip left to right about X19 mm so the
+component copper faces up. The marked edge moves right and both registration
+holes stay at Y33, exchanging the X5 and X33 positions.
+Seat on two snug spare drill-bit shanks, clamp, and remove the shanks.
+Re-probe Z on the upward copper. With the spindle off, check the three hole
+centers in the README before running 06. Do not merge jobs across this stop.

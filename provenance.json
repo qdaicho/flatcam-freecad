@@ -785,7 +785,7 @@
     {
       "path": "appTools/ToolDblSided.py",
       "upstream_sha256": "1f20dcf0a425067053520cfe825b1a8366c0401dc7311da5ac5eeb050033183d",
-      "adapted_sha256": "15d45ac4dbdf0389631abba59f5a11efc0524916766b5b0e2ac9f6f86fa1409a",
+      "adapted_sha256": "d65174ae821e495c8cca52b4cd20aa5f2ed0bee201c53aec850f6cc9f1e0f538",
       "changed": true
     },
     {

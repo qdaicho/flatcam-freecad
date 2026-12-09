@@ -161,7 +161,7 @@ class DblSidedTool(AppTool):
                 return
         else:
             selection_index = self.ui.box_combo.currentIndex()
-            model_index = self.app.collection.index(selection_index, 0, self.ui.object_combo.rootModelIndex())
+            model_index = self.app.collection.index(selection_index, 0, self.ui.box_combo.rootModelIndex())
             try:
                 bb_obj = model_index.internalPointer().obj
             except AttributeError:

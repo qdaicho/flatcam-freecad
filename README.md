@@ -110,3 +110,11 @@ python tools/prepare_upstream.py /path/to/original/flatcam
 ```
 
 The script regenerates the adapted source, the compatibility patch, and the provenance manifest.
+
+## Double-sided boards
+
+Use **Tools → 2-Sided Tool** or **Alt+D**. Choose the mirror axis, then a **Point** or **Box** reference. Mirror the layer and any drill or Geometry objects that will be used after the flip. In **Alignment Holes**, enter the seed holes from one side of the axis and the actual drill diameter. **Create Alignment Drill** creates the original Excellon object with the mirrored partners. Box mode uses the selected reference object's category for both operations.
+
+The optional Python helper `flatcam_host.alignment.suggest_alignment_seed` proposes a seed and Point reference from rectangular blank and board bounds, an axis, and drill diameter. Supply clamp envelopes as keepouts. Enter the returned seed in the original tool. The helper does not add or modify project objects.
+
+See the [MC inverter manufacturing example](examples/mc-inverter/README.md) for before-and-after screenshots, a spoilboard flip with ordinary drill-bit shanks, and the verified machining sequence.

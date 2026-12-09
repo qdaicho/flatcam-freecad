@@ -1,0 +1,30 @@
+{
+  "mirror_axis": "FlatCAM Y at X19 mm",
+  "registration_centers": [
+    [
+      5,
+      33
+    ],
+    [
+      33,
+      33
+    ]
+  ],
+  "drilled_holes": 19,
+  "worst_case_radial_clearance_mm": 0.3395,
+  "registration_error_budget_mm": 0.25,
+  "extra_radial_machining_budget_mm": 0.05,
+  "component_plane_regions": 1,
+  "copper_bond_centers": [
+    [
+      28.0,
+      6.0
+    ],
+    [
+      28.0,
+      12.5
+    ]
+  ],
+  "nominal_swept_vs_target_area_delta_mm2": 0.00211,
+  "nominal_outline_to_fixture_hole_radial_gap_mm": 1.0
+}

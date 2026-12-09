@@ -142,6 +142,13 @@ def adapt(relative, text, local_roots):
     text = re.sub(r'\b(np|numpy)\.Inf\b', r'\1.inf', text)
     text = re.sub(r'\b(np|numpy)\.NaN\b', r'\1.nan', text)
     text = text.replace('from numpy import Inf', 'from numpy import inf as Inf')
+    if relative == 'appTools/ToolDblSided.py':
+        # Alignment drills use the selected Box reference's model category.
+        text = replace_once(text,
+                            'selection_index = self.ui.box_combo.currentIndex()\n'
+                            '            model_index = self.app.collection.index(selection_index, 0, self.ui.object_combo.rootModelIndex())',
+                            'selection_index = self.ui.box_combo.currentIndex()\n'
+                            '            model_index = self.app.collection.index(selection_index, 0, self.ui.box_combo.rootModelIndex())')
     if relative == 'camlib.py':
         # OR-Tools' routing callback requires int64 costs; retain the original
         # unscaled integer conversion shown in the prior callback above it.
