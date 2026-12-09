@@ -1,5 +1,7 @@
 # FlatCAM for FreeCAD
 
+**Upstream credit.** FlatCAM was created by **Juan Pablo Caram** and developed with contributions from the FlatCAM community. This FreeCAD workbench builds on their original project. [Original FlatCAM repository on Bitbucket](https://bitbucket.org/jpcgt/flatcam)
+
 **Turn Gerber and Excellon files into PCB milling and drilling jobs inside FreeCAD.**
 
 This workbench runs **FlatCAM 8.994 Beta** in a FreeCAD document tab, with FlatCAM’s original tools, editors, Tcl console, preprocessors, and project format. The workbench integrates `.FlatPrj` with FreeCAD’s main **Open**, **Save**, and **Save As** commands.
