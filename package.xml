@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<package format="1">
+  <name>FlatCAMOriginal</name>
+  <description>Complete FlatCAM Beta hosted in FreeCAD with its original interface and workflow.</description>
+  <version>0.2.0</version>
+  <date>2026-12-09</date>
+  <license file="LICENSE">MIT</license>
+  <url type="repository">https://bitbucket.org/jpcgt/flatcam</url>
+  <content>
+    <workbench>
+      <name>FlatCAM Original</name>
+      <classname>FlatCAMOriginalWorkbench</classname>
+      <subdirectory>.</subdirectory>
+      <icon>flatcam_upstream/assets/resources/flatcam_icon32.png</icon>
+    </workbench>
+  </content>
+</package>

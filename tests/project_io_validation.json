@@ -1,0 +1,27 @@
+{
+  "scope": "Native FreeCAD File > Open and guarded original FlatCAM project replacement",
+  "environment": {
+    "freecad": [
+      "1",
+      "0",
+      "0"
+    ],
+    "python": "3.13.5",
+    "qt": "5.15.15",
+    "binding": "PySide2"
+  },
+  "checks": [
+    "Native Std_Open dialog dispatches registered module, activates workbench, replaces one project, leaves existing CAD document unchanged",
+    "Original LZMA project loads after Discard, using original decoder/loader",
+    "Cancel preserves original object geometry, filename, title, dirty flag, autosave and recent projects",
+    "Missing file, invalid JSON/LZMA, wrong schema, and unknown object kind fail before session replacement",
+    "Late original from_dict failure is detected despite loader success signal; original-format backup restores unsaved geometry and metadata without temporary recent-file entries",
+    "Original Save As dialog cancellation preserves filename, title and unsaved changes",
+    "Actual failed original save to a missing directory preserves unsaved project and prevents replacement",
+    "Actual host Save QAction writes the original .FlatPrj format and geometry through the full WorkspaceHost",
+    "Actual host Save As QAction opens original dialog, preserves selected project filter, appends original .FlatPrj extension, saves and updates title/dirty state"
+  ],
+  "status": "passed",
+  "tests_run": 9,
+  "failures": []
+}

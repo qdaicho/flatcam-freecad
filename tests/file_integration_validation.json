@@ -1,0 +1,54 @@
+{
+  "workbench_version": "0.2.0",
+  "date": "2026-12-09",
+  "status": "passed",
+  "upstream_files_changed_since_0_1_0": [],
+  "host_physical_lines": 991,
+  "checks": {
+    "native_project_io": {
+      "tests_run": 9,
+      "status": "passed",
+      "evidence": "project_io_validation.json"
+    },
+    "native_save_action_routing": {
+      "tests_run": 4,
+      "status": "passed",
+      "evidence": "file_actions_validation.json"
+    },
+    "native_executable_startup": {
+      "status": "passed",
+      "exit_code": 0,
+      "evidence": "native_file_startup_validation.json"
+    },
+    "ubuntu_file_association": {
+      "tests_run": 5,
+      "status": "passed",
+      "duration_seconds": 0.243,
+      "test": "test_file_association.py",
+      "scope": "Real desktop-file-validate, MIME/desktop cache updates, GIO and file-type detection; temporary XDG directories; no real defaults changed."
+    },
+    "native_lifecycle_regression": {
+      "tests_run": 5,
+      "status": "passed",
+      "evidence": "lifecycle_validation.json"
+    },
+    "original_file_dialog_keywords": {
+      "status": "passed",
+      "bindings": [
+        "PySide2/Qt5.15.15",
+        "isolated PySide6/Qt6.10.3"
+      ],
+      "evidence": "qt_validation.json"
+    },
+    "source_fidelity": {
+      "status": "passed",
+      "evidence": "source_fidelity.json"
+    }
+  },
+  "limits": [
+    "Native FreeCAD tests used Linux FreeCAD 1.0 / PySide2.",
+    "Isolated Qt6 dialog tests are not a full Qt6 FreeCAD test.",
+    "Save All remains FreeCAD native CAD behavior.",
+    "Desktop defaults must be installed explicitly for the chosen FreeCAD executable."
+  ]
+}

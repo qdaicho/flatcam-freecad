@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "scope": "Real FreeCAD startup with a project argument",
+  "freecad": "1.0.0",
+  "project_filename": "project with spaces.FlatPrj",
+  "objects": [
+    "board_drills",
+    "board_drills_cnc",
+    "copper_top",
+    "copper_top_iso_combined",
+    "copper_top_iso_combined_cnc"
+  ],
+  "workbench": "FlatCAMOriginalWorkbench",
+  "cad_documents_created": 0,
+  "checks": [
+    "Automatic Mod discovery and Init.py registration",
+    "Command-line project path containing spaces",
+    "Automatic FlatCAM workbench activation",
+    "All five original project objects restored",
+    "No dummy FreeCAD document"
+  ],
+  "exit_code": 0
+}

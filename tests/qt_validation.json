@@ -1,0 +1,121 @@
+{
+  "scope": "Original FlatCAM UI through a scoped PySide compatibility bridge",
+  "upstream_commit": "ebf5cb9e3094362c4b0774a54cf119559c02211d",
+  "test_file": "tests/test_qt.py",
+  "runs": [
+    {
+      "python": "3.13.5",
+      "binding": "PySide2",
+      "binding_version": "5.15.15",
+      "qt": "5.15.15",
+      "host_shim": "/usr/lib/freecad/Ext/PySide",
+      "tests_run": 11,
+      "passed": 10,
+      "skipped": 1,
+      "skip_reason": "The native host environment does not have PySide2.QtPrintSupport installed.",
+      "command": "QT_QPA_PLATFORM=offscreen PYTHONPATH=/usr/lib/freecad/Ext /usr/bin/python3 -W ignore tests/test_qt.py"
+    },
+    {
+      "python": "3.13.5",
+      "binding": "PySide6",
+      "binding_version": "6.10.3",
+      "qt": "6.10.3",
+      "isolation": "Separate interpreter process with scratch-only PySide6 installation; no Qt6 loaded into FreeCAD's Qt5 process.",
+      "tests_run": 11,
+      "passed": 11,
+      "skipped": 0,
+      "command": "QT_QPA_PLATFORM=offscreen PYTHONPATH=/workspace/scratch/ea692de00a41/qt6_test_deps:/workspace/scratch/ea692de00a41/flatcam_test_deps /usr/bin/python3 -W ignore tests/test_qt.py"
+    }
+  ],
+  "original_widget_coverage": {
+    "object_panels": [
+      "Gerber",
+      "Excellon",
+      "Geometry",
+      "CNC Job",
+      "Script",
+      "Document"
+    ],
+    "preference_pages": [
+      "General",
+      "Gerber",
+      "Excellon",
+      "Geometry",
+      "CNC Job",
+      "Tools",
+      "Tools2",
+      "Utilities"
+    ],
+    "constructed_child_widgets_in_qt5_smoke": 2467,
+    "behavior_checks": [
+      "Overloaded original inform signal preserves one- and two-argument emissions.",
+      "Worker task signal preserves callable identity in a Python dictionary.",
+      "Original actions share the existing application and connect no-argument slots.",
+      "Original regular-expression validator accepts valid colors and rejects invalid input.",
+      "Shared native Qt modules remain unmodified and no PyQt5 runtime is imported.",
+      "inspect.stack does not import optional QtPrintSupport while examining modules.",
+      "Excellon export parameter signal connections can be enabled and disabled.",
+      "Optional input enablement and visibility follow checked/unchecked states, including inverted controls.",
+      "Original table drop placement respects native Qt item flags.",
+      "Original text-editor print preview produces at least one rendered page on Qt6."
+    ]
+  },
+  "isolated_qt6_full_application_constructor": {
+    "result": "passed",
+    "flatcam": "8.994",
+    "python": "3.13.5",
+    "qt": "6.10.3",
+    "shapely": "1.8.5.post1",
+    "matplotlib": "3.10.1+dfsg1",
+    "canvas": "Original Legacy 2D canvas",
+    "initialized": [
+      "Original MainGUI",
+      "Preferences",
+      "Object collection",
+      "Worker threads",
+      "Tcl shell",
+      "Original tools",
+      "Geometry editor",
+      "Excellon editor",
+      "Gerber editor",
+      "GCode editor",
+      "Toolbar signal connections"
+    ],
+    "shutdown": "Worker threads and host-owned ThreadPool stopped cleanly.",
+    "limits": "This was a standalone Qt6 process with a minimal host object, not a Qt6 build of FreeCAD. Constructor and UI compatibility do not establish complete machining feature parity."
+  },
+  "qt_documentation": [
+    "https://doc.qt.io/qtforpython-6.11/faq/porting_from2.html",
+    "https://doc.qt.io/qtforpython-6.8/overviews/qtcore-changes-qt6.html"
+  ],
+  "file_dialog_followup": {
+    "status": "passed",
+    "scope": "Focused real-dialog checks added after native Save As exposed PyQt keyword differences.",
+    "test": "QtCompatibilityTests.test_original_file_dialog_keywords_keep_directory_and_filter",
+    "bindings": [
+      {
+        "binding": "PySide2",
+        "binding_version": "5.15.15",
+        "qt": "5.15.15",
+        "passed": true
+      },
+      {
+        "binding": "PySide6",
+        "binding_version": "6.10.3",
+        "qt": "6.10.3",
+        "passed": true
+      }
+    ],
+    "dialogs": [
+      "getOpenFileName",
+      "getOpenFileNames",
+      "getSaveFileName"
+    ],
+    "verified": [
+      "Original directory and initialFilter keyword values reach native dir and selectedFilter parameters.",
+      "Native dialog parent, selected filter, directory, file mode and cancellation return values are preserved.",
+      "Only a scoped FlatCAM QFileDialog subclass forwards calls; the shared native Qt class is unchanged."
+    ],
+    "implementation": "No replacement UI; the original native PySide static dialog helpers are called directly."
+  }
+}

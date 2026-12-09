@@ -1,0 +1,31 @@
+{
+  "validation": "Scoped native Save actions",
+  "result": "passed",
+  "tests_run": 4,
+  "duration_seconds": 0.394,
+  "host": {
+    "FreeCAD": "1.0.0",
+    "python": "3.13.5",
+    "qt_binding": "PySide2",
+    "qt": "5.15.15",
+    "platform": "Linux",
+    "display_backend": "offscreen"
+  },
+  "command": "QT_QPA_PLATFORM=offscreen PYTHONPATH=<workbench>:/usr/lib/freecad/lib /usr/bin/python3 tests/test_file_actions.py -v",
+  "checks": [
+    "Host Save and Save As proxies remain enabled with no CAD document, occupy native menu/toolbar positions and recover when removed from a menu.",
+    "Actual Qt Ctrl+S and Ctrl+Shift+S key events invoke the scoped host callback; workbench deactivation restores original native visibility and shortcut lists.",
+    "With a CAD MDI view active while the FlatCAM workspace remains open, unchanged native Std_SaveAs opens its actual file dialog and writes an FCStd. Native Std_Save subsequently persists Counter=2 in the native Document.xml; neither action invokes the FlatCAM callback. With that CAD document modified again and still open, actual Ctrl+S on the FlatCAM MDI view invokes only the FlatCAM callback and leaves the saved FCStd bytes unchanged.",
+    "Closing the adapter restores original actions and removes proxy presentations and shortcut registrations."
+  ],
+  "source_observations": {
+    "Std_Save": "QAction parent Gui::Action; default Ctrl+S WindowShortcut; associated with File toolbar, its QToolButton, _fc_action_widget_ shortcut anchor, and &File menu.",
+    "Std_SaveAs": "QAction parent Gui::Action; no default shortcut in this FreeCAD 1.0 build; associated with &File menu.",
+    "native_enablement": "Both native actions are disabled without a CAD document. Both can remain enabled when a CAD document is open and the FlatCAM MDI view is active; ActiveDocument alone cannot identify the intended save target."
+  },
+  "limits": [
+    "The FileActions suite records the FlatCAM host callback at its boundary; it does not duplicate or exercise FlatCAM serialization. Separate host/project workflow tests cover the original serializer.",
+    "Native CAD saving is tested on Linux FreeCAD 1.0 / PySide2. The offscreen plugin cannot create a CAD OpenGL context, so thumbnail warnings occur; native FCStd serialization and saved data are verified.",
+    "Original shortcuts inside the embedded FlatCAM UI remain subject to its existing ShortcutOverride and context-sensitive editor/preferences behavior."
+  ]
+}

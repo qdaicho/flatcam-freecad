@@ -1,0 +1,92 @@
+{
+  "validation": "native FreeCAD host lifecycle",
+  "result": "passed",
+  "tests_run": 5,
+  "duration_seconds": 7.345,
+  "host": {
+    "FreeCAD": "1.0.0",
+    "python": "3.13.5",
+    "qt_binding": "PySide2",
+    "qt": "5.15.15",
+    "platform": "Linux",
+    "display_backend": "offscreen",
+    "canvas": "original FlatCAM 2D Matplotlib canvas"
+  },
+  "dependencies": {
+    "shapely": "1.8.5.post1",
+    "matplotlib": "3.10.1+dfsg1"
+  },
+  "command": "QT_QPA_PLATFORM=offscreen PYTHONPATH=<workbench>:<dependencies>:/usr/lib/freecad/lib /usr/bin/python3 tests/test_lifecycle.py -v",
+  "test_script": "tests/test_lifecycle.py",
+  "checks": [
+    {
+      "name": "constructor recovery",
+      "result": "passed",
+      "details": "Real original MainGUI failure before app.ui assignment and MDI attachment failure after complete App construction both clear pools/UI references; workers stop; the same host successfully retries."
+    },
+    {
+      "name": "original project save and cancel",
+      "result": "passed",
+      "details": "An original Geometry object is created. Real native QMessageBox Cancel preserves dirty state without writing a file; Save invokes the original serializer, produces a FlatPrj containing the geometry and original version, and clears save-in-progress."
+    },
+    {
+      "name": "workbench deactivation",
+      "result": "passed",
+      "details": "Hiding and reopening retains the same original App, pool, notebook selection, dirty state and live worker threads; only actual shutdown releases them."
+    },
+    {
+      "name": "Qt shortcut scope",
+      "result": "passed",
+      "details": "Actual QKeyEvent delivery in nested QMainWindow/QMdiArea routes Ctrl+S to the focused child handler, allows its menu action, and restores the host QAction outside that child."
+    },
+    {
+      "name": "native panel visibility",
+      "result": "passed",
+      "details": "Real QDockWidget panels using FreeCAD 1.0 Model/Tasks names are hidden after a deferred layout restore. Repeated activation preserves original visible/hidden states; deactivation restores them exactly and makes pending hide callbacks inert. Report view is unchanged. The test creates temporary real Qt panels if no native workbench has yet initialized those docks."
+    }
+  ],
+  "process_exit_audit": {
+    "normal_retained_ui_paths": "No unguarded process exit found by source audit.",
+    "file_exit_and_quit_flatcam": "HostedApp.quit_application/final_save/kill_app leave the workspace and retain unsaved state.",
+    "restart": "appTranslation.restart_program delegates to host before os.execl; preferences request a user restart of FreeCAD.",
+    "run_script_error": "Hosted MenuFileHandlers.on_filerunscript logs/reports and returns before standalone sys.exit.",
+    "startup_arguments": "Bundled import parses an empty argv list; script parameters remain empty; on_startup_args quit/exit delegates to hosted quit.",
+    "single_instance_listener": "Not constructed in hosted mode; its standalone exit path is unreachable from hosted menus.",
+    "standalone_launcher": "FlatCAM.py is never executed by the workbench.",
+    "tcl_interpreter": "The Python tkinter.Tcl interpreter exposes neither a built-in exit nor a quit command; FlatCAM quit_flatcam invokes the hosted override."
+  },
+  "limits": [
+    "Native host lifecycle was exercised on Linux FreeCAD 1.0.0 with PySide2/Qt5. Other operating systems and Qt6-native FreeCAD were not validated by this suite.",
+    "The shortcut test validates native Qt routing with a test child handler; it does not physically type every original FlatCAM editor shortcut.",
+    "The Save test writes to an existing chosen pathname. Native Save As file-picker interaction, disk-full errors and every editor dirty-state combination were not exhaustively exercised.",
+    "This suite uses the original 2D canvas. Hardware OpenGL rendering and every 3D interaction are outside this lifecycle validation.",
+    "This suite does not establish exhaustive CAM feature parity or machine/controller output correctness; separate functional tests cover sample workflows."
+  ],
+  "supplemental_native_checks": [
+    {
+      "name": "registered FreeCAD workbench and actual native panels",
+      "result": "passed",
+      "details": "Registration through InitGui and FreeCADGui.activateWorkbench followed by original simple1.gbr parsing, background plotting and zoom-fit completed. Actual FreeCAD Model/Tasks docks were hidden while active, restored visible on deactivation, and Report view stayed visible."
+    },
+    {
+      "name": "FreeCAD native executable event loop",
+      "result": "passed",
+      "details": "/usr/bin/freecad 1.0.0 executed an asynchronous QTimer-driven macro: workbench registration/activation, original Gerber import, worker completion, plotted shapes, screenshot and shutdown. Process exit code 0; final marker NATIVE_PASS.",
+      "display": "offscreen; separate --user-cfg with native notification popups disabled before startup"
+    }
+  ],
+  "offscreen_test_environment_note": {
+    "observed_issue": "FreeCAD native Gui::NotificationLabel resize can hang in the Qt offscreen platform. This was traced to a native notification popup, not a CAM calculation.",
+    "temporary_test_setup": "Set NotificationAreaEnabled=False and NonIntrusiveNotificationsEnabled=False in User parameter:BaseApp/Preferences/NotificationArea before importing FreeCADGui; native executable test preloads these in an isolated --user-cfg.",
+    "addon_behavior": "The shipping workbench does not modify notification preferences.",
+    "xcb_alternative": "An installed Xorg with dummy display driver was available, but this execution environment rejects AF_UNIX socket creation with EPERM, preventing a private XCB display server."
+  },
+  "final_lifecycle_rerun": "Passed after hosted standalone-association and portability guards; five existing tests only.",
+  "file_integration_regression": {
+    "workbench_version": "0.2.0",
+    "result": "passed",
+    "tests_run": 5,
+    "duration_seconds": 6.311,
+    "scope": "Existing native lifecycle suite after project-file and scoped Save integration."
+  }
+}

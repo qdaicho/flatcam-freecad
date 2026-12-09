@@ -1,0 +1,61 @@
+{
+  "scope": "Representative original editor and Tcl workflows in native FreeCAD; not exhaustive feature parity.",
+  "python": "3.13.5",
+  "freecad": [
+    "1",
+    "0",
+    "0"
+  ],
+  "binding": "PySide2",
+  "qt": "5.15.15",
+  "checks": {
+    "geometry_editor": {
+      "tool": "Original circle tool with two click coordinates",
+      "cancel_preserved_source_geometry": true,
+      "saved_through_original_yes_dialog": true,
+      "saved_shape_count": 2,
+      "saved_bounds": [
+        0.0,
+        0.0,
+        32.0,
+        12.0
+      ]
+    },
+    "gerber_editor": {
+      "fixture": "Original tests/gerber_files/simple1.gbr",
+      "loaded_apertures": 3,
+      "cancel_preserved_bounds": true
+    },
+    "excellon_editor": {
+      "fixture": "Original tests/excellon_files/case1.drl",
+      "loaded_drill_shapes": 103,
+      "cancel_preserved_drill_coordinates": true
+    },
+    "tcl": {
+      "commands": [
+        "new_geometry",
+        "open_svg",
+        "scale"
+      ],
+      "bounds_after_scale": [
+        0.0,
+        0.0,
+        20.0,
+        10.0
+      ]
+    }
+  },
+  "known_failures": [
+    {
+      "flow": "new_geometry followed by add_polygon",
+      "error": "AttributeError: 'NoneType' object has no attribute 'append'",
+      "source": "Unchanged original camlib.Geometry.add_polygon appends to a tool geometry initialized as None.",
+      "baseline_check": "The method extracted directly from the pinned pristine commit reproduces the same failure.",
+      "engine_modified": false
+    }
+  ],
+  "flatcam": 8.994,
+  "status": "passed_with_known_upstream_failure",
+  "tests_run": 5,
+  "errors": []
+}

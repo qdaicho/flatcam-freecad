@@ -1,0 +1,22 @@
+# The embedded application uses FreeCAD's PySide; do not install PyQt5 here.
+# Shapely 1.8 preserves original mutable/iterable geometry semantics.
+Shapely==1.8.5.post1
+numpy>=1.23,<2.5
+matplotlib>=3.5,<4
+rtree>=1,<2
+lxml
+rasterio
+ezdxf
+svg.path>=4
+fonttools
+freetype-py
+vispy==0.17.0
+PyOpenGL
+ortools
+simplejson
+reportlab
+svglib
+dill
+pyserial
+qrcode
+# tkinter/Tcl is supplied by the Python/OS distribution, not by pip.
