@@ -1,11 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <package format="1">
-  <name>FlatCAMOriginal</name>
-  <description>Complete FlatCAM Beta hosted in FreeCAD with its original interface and workflow.</description>
+  <name>FlatCAM Original</name>
+  <description>FlatCAM 8.994 Beta inside FreeCAD for PCB isolation milling, drilling, and G-code export.</description>
   <version>0.2.0</version>
   <date>2026-12-09</date>
   <license file="LICENSE">MIT</license>
-  <url type="repository">https://bitbucket.org/jpcgt/flatcam</url>
+  <maintainer>qdaicho</maintainer>
+  <url type="repository" branch="main">https://github.com/qdaicho/flatcam-freecad</url>
+  <url type="bugtracker">https://github.com/qdaicho/flatcam-freecad/issues</url>
+  <icon>flatcam_upstream/assets/resources/flatcam_icon32.png</icon>
   <content>
     <workbench>
       <name>FlatCAM Original</name>
