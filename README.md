@@ -4,7 +4,7 @@
 
 This workbench runs **FlatCAM 8.994 Beta** in a FreeCAD document tab, with FlatCAM’s original tools, editors, Tcl console, preprocessors, and project format. The workbench integrates `.FlatPrj` with FreeCAD’s main **Open**, **Save**, and **Save As** commands.
 
-[Install](#install-with-freecad-addon-manager) · [Try the sample](#try-the-sample) · [Dependencies](DEPENDENCIES.md) · [Compatibility](VALIDATION.md) · [Report an issue](https://github.com/qdaicho/flatcam-freecad/issues)
+[Install](#install-with-freecad-addon-manager) · [Try the sample](#try-the-sample) · [Fix missing dependencies](#fix-missing-dependencies-after-installing) · [Compatibility](VALIDATION.md) · [Report an issue](https://github.com/qdaicho/flatcam-freecad/issues)
 
 ![FlatCAM CNC Job preview running inside FreeCAD](examples/FlatCAM_Original_CNC_In_FreeCAD.png)
 
@@ -48,6 +48,31 @@ cd FlatCAMOriginal
 Restart FreeCAD and select **FlatCAM Original**. To update a manual Git installation, close FreeCAD and run `git pull --ff-only` from that folder.
 
 </details>
+
+## Fix missing dependencies after installing
+
+If selecting **FlatCAM Original** opens a **Workbench failure** dialog that says **Missing original FlatCAM dependencies**, Addon Manager has installed the workbench files. Run the bundled installer once to add the Python packages it needs.
+
+1. Dismiss the dialog. In FreeCAD, open **View → Panels → Python console** and run:
+
+   ```python
+   import os, sys, FreeCAD
+   print(os.path.join(FreeCAD.getUserAppDataDir(), "Mod"))
+   print(sys.version)
+   ```
+
+2. In the printed `Mod` directory, find the folder containing the workbench’s `InitGui.py` and `tools/install_dependencies.py`. Addon Manager usually names it `flatcam-freecad`. If you use FreeCAD 26.3, check in Addon Manager that you have **FlatCAM Original 0.2.1 or newer** so the helper can use the NumPy version bundled with that build.
+3. Close FreeCAD and open a terminal in the workbench folder. For an extracted FreeCAD 26.3 AppImage on Linux, run:
+
+   ```bash
+   cd "/path/from/FreeCAD/Mod/flatcam-freecad"
+   "/path/to/FreeCAD/AppDir/AppRun" python tools/install_dependencies.py
+   ```
+
+   Replace both example paths with yours. For other distributions, run `tools/install_dependencies.py` with a Python executable that matches FreeCAD’s Python major/minor version, OS, and architecture. The helper writes packages to a private `deps` folder alongside `InitGui.py`. It uses FreeCAD’s existing Qt binding. [Dependency guide for Windows, macOS, and other Linux setups](DEPENDENCIES.md).
+4. Wait for **Dependencies installed in …**. Restart FreeCAD, select **FlatCAM Original**, and open the [sample project](examples/Original_Workflow_Example.FlatPrj) to confirm it loads.
+
+If a previous attempt stopped partway and the installer reports that its target is nonempty, close FreeCAD, rename the workbench’s `deps` folder to `deps-backup`, and rerun the same command. If the installer reports a NumPy conflict on FreeCAD 26.3, confirm the workbench is at least 0.2.1 and use that FreeCAD installation’s bundled Python. For errors mentioning Tcl/Tk or GEOS, see the [dependency guide](DEPENDENCIES.md).
 
 ## Try the sample
 
