@@ -124,7 +124,7 @@ def adapt_qt6_apis(text, relative):
     if relative in ('appObjects/FlatCAMExcellon.py', 'appEditors/AppExcEditor.py'):
         text = text.replace('font.setWeight(75)', 'font.setWeight(QtGui.QFont.Bold)')
     if relative == 'app_Main.py':
-        text = replace_once(text, '    from win32comext.shell import shell, shellcon\n', '')
+        text = replace_once(text, '\n    from win32comext.shell import shell, shellcon\n', '\n')
         text = text.replace('QtGui.QPalette.Background', 'QtGui.QPalette.Window')
     if relative == 'appEditors/AppTextEditor.py':
         text = text.replace('dialog.paintRequested.connect(self.code_editor.print)',
@@ -183,6 +183,7 @@ def adapt(relative, text, local_roots):
     if relative == 'appGUI/PlotCanvasLegacy.py':
         text = text.replace('from matplotlib import use as mpl_use\nmpl_use("Qt5Agg")', '# The host-selected Qt binding is used by backend_qtagg; do not change a global backend.')
         text = replace_once(text, '    def connect(self, event_name, callback):', '    def connect(self, event_name, callback, *qt_args):\n        if qt_args:\n            return QtCore.QObject.connect(event_name, callback, *qt_args)')
+        text = text.replace("self.fcapp.ui.wplace_label", "self.app.ui.wplace_label")
         # Matplotlib 3.7+ exposes read-only ArtistLists; remove the same artists.
         text = text.replace('self.axes.lines.remove(self.h_line)', 'self.h_line.remove()')
         text = text.replace('self.axes.lines.remove(self.v_line)', 'self.v_line.remove()')

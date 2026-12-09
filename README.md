@@ -95,7 +95,7 @@ Hosted settings and custom preprocessors live under `FreeCAD.getUserAppDataDir()
 
 - On Linux x86-64 with FreeCAD 26.3.0, Addon Manager installed the workbench from GitHub, the dependency helper installed against Python 3.13 and NumPy 2.5.3, and FreeCAD opened the bundled project with all five objects.
 - See the [validation report](VALIDATION.md) for the original FreeCAD 1.0 / Qt 5 PCB workflow tests and the inherited Tcl polygon issue.
-- The default is the original Legacy 2D Matplotlib canvas. The optional 3D canvas requires a working Qt/OpenGL environment.
+- The default is the original Legacy 2D Matplotlib canvas. The optional 3D canvas requires a working Qt/OpenGL environment. If you see a startup error mentioning `on_toggle_grid_lines`, update to **0.2.2** or newer. It switches to Legacy 2D when the saved 3D canvas fails to initialize.
 - The [original FlatCAM source](https://bitbucket.org/jpcgt/flatcam) is pinned at `ebf5cb9e3094362c4b0774a54cf119559c02211d`. The [compatibility patch](UPSTREAM_CHANGES.patch), [source hashes](provenance.json), and [host integration](flatcam_host/) document how it runs inside FreeCAD.
 - Distributed under the [MIT license](LICENSE), with the upstream notices retained.
 

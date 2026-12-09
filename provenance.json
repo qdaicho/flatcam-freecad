@@ -149,7 +149,7 @@
     {
       "path": "appGUI/PlotCanvasLegacy.py",
       "upstream_sha256": "4064d981a157b4c4c2ae7537161c13bbec362baf6083257b6d77cdc664b69fea",
-      "adapted_sha256": "d39b461084649cfefbeeaa8094727890c6b3cf4916ab61103a862b1e8bb7f6b6",
+      "adapted_sha256": "101a9712cf1de8eef023dc0e6372f6807b630c445359f8a00c660f91cb6404ff",
       "changed": true
     },
     {
@@ -971,7 +971,7 @@
     {
       "path": "app_Main.py",
       "upstream_sha256": "fa52edb5d4284eeaade4cdd23ac8305a70d1ba2ab4a3c97bf7e7527fb5c2c3b0",
-      "adapted_sha256": "5e760d71fcf2381f297748c5f681b56957fb4b4a66ff27d2793c81a7d93cf4bf",
+      "adapted_sha256": "083e1e359b5cf0b0523334683aa7239e63cbd6a05fe22a9b8e814eb318f3c9bb",
       "changed": true
     },
     {

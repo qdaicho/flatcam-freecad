@@ -101,7 +101,6 @@ import builtins
 
 if sys.platform == 'win32':
     import winreg
-    from win32comext.shell import shell, shellcon
 
 fcTranslate.apply_language('strings')
 from flatcam_upstream.appTranslation import translate as _
@@ -310,6 +309,7 @@ class App(QtCore.QObject):
             self.data_path = host.data_path
             self.os = 'windows' if sys.platform == 'win32' else 'unix'
         elif sys.platform == 'win32':
+            from win32comext.shell import shell, shellcon
             if platform.architecture()[0] == '32bit':
                 self.log.debug("Win32!")
             else:

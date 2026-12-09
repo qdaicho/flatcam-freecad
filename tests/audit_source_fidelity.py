@@ -24,7 +24,8 @@ EXPECTED_CHANGES = {
     "appGUI/PlotCanvasLegacy.py": {
         "PlotCanvasLegacy.on_toggle_axis": "Use the current Matplotlib artist-removal API.",
         "PlotCanvasLegacy.Thud.remove_artist": "Use the current Matplotlib artist-removal API.",
-        "PlotCanvasLegacy.delete_workspace": "Use the current Matplotlib artist-removal API.",
+        "PlotCanvasLegacy.draw_workspace": "Use the Legacy canvas app reference for the workspace label.",
+        "PlotCanvasLegacy.delete_workspace": "Remove the artist and clear the label through the Legacy canvas app reference.",
         "PlotCanvasLegacy.connect": "Dispatch PySide QObject signal connections without replacing the canvas API.",
         "ShapeCollectionLegacy.redraw": "Remove the original patches through the current Matplotlib API."},
     "appGUI/VisPyPatches.py": {"apply_patches": "Skip the obsolete private dictionary when VisPy provides the same marker."},

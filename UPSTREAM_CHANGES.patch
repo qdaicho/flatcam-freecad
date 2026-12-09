@@ -1978,7 +1978,16 @@
  
      def on_toggle_grid_lines(self, signal=None, silent=None):
          state = not self.grid_lines_enabled
-@@ -514,7 +512,7 @@
+@@ -504,7 +502,7 @@
+ 
+         self.app.ui.wplace_label.set_value(workspace_size[:3])
+         self.app.ui.wplace_label.setToolTip(workspace_size)
+-        self.fcapp.ui.wplace_label.setStyleSheet("""
++        self.app.ui.wplace_label.setStyleSheet("""
+                         QLabel
+                         {
+                             color: black;
+@@ -514,11 +512,11 @@
  
      def delete_workspace(self):
          try:
@@ -1987,6 +1996,11 @@
              self.canvas.draw()
          except Exception:
              pass
+-        self.fcapp.ui.wplace_label.setStyleSheet("")
++        self.app.ui.wplace_label.setStyleSheet("")
+ 
+     def graph_event_connect(self, event_name, callback):
+         """
 @@ -689,7 +687,9 @@
          """
          self.key = None
@@ -7022,7 +7036,7 @@
  # ###########################################################
  # FlatCAM: 2D Post-processing for Manufacturing             #
  # http://flatcam.org                                        #
-@@ -44,58 +45,58 @@
+@@ -44,67 +45,65 @@
  # ####################################################################################################################
  
  # Various
@@ -7111,8 +7125,8 @@
  import builtins
  
  if sys.platform == 'win32':
-@@ -103,8 +104,7 @@
-     from win32comext.shell import shell, shellcon
+     import winreg
+-    from win32comext.shell import shell, shellcon
  
  fcTranslate.apply_language('strings')
 -if '_' not in builtins.__dict__:
@@ -7121,7 +7135,7 @@
  
  
  class App(QtCore.QObject):
-@@ -139,7 +139,7 @@
+@@ -139,7 +138,7 @@
                      "FlatCam.py --headless=1"
      try:
          # Multiprocessing pool will spawn additional processes with 'multiprocessing-fork' flag
@@ -7130,7 +7144,7 @@
                                                                      "shellvar=",
                                                                      "headless=",
                                                                      "multiprocessing-fork="])
-@@ -267,7 +267,7 @@
+@@ -267,7 +266,7 @@
      # graphic residues behind
      cleanup = pyqtSignal()
  
@@ -7139,7 +7153,7 @@
          """
          Starts the application.
  
-@@ -280,6 +280,7 @@
+@@ -280,6 +279,7 @@
          log.info("FlatCAM Starting...")
  
          self.qapp = qapp
@@ -7147,7 +7161,7 @@
  
          # App Editors will be instantiated further below
          self.exc_editor = None
-@@ -289,7 +290,7 @@
+@@ -289,7 +289,7 @@
          # ############################################################################################################
          # ################# Setup the listening thread for another instance launching with args ######################
          # ############################################################################################################
@@ -7156,7 +7170,7 @@
              # make sure the thread is stored by using a self. otherwise it's garbage collected
              self.listen_th = QtCore.QThread()
              self.listen_th.start(priority=QtCore.QThread.LowestPriority)
-@@ -305,7 +306,10 @@
+@@ -305,7 +305,11 @@
          portable = False
  
          # Folder for user settings.
@@ -7165,6 +7179,7 @@
 +            self.data_path = host.data_path
 +            self.os = 'windows' if sys.platform == 'win32' else 'unix'
 +        elif sys.platform == 'win32':
++            from win32comext.shell import shell, shellcon
              if platform.architecture()[0] == '32bit':
                  self.log.debug("Win32!")
              else:

@@ -66,6 +66,12 @@ class WorkspaceHost(QtCore.QObject):
                 host.app = app
                 super().__init__(QtWidgets.QApplication.instance(), host=host)
 
+            def on_plotcanvas_setup(app, container=None):
+                if super().on_plotcanvas_setup(container) == "fail":
+                    app.log.warning("FlatCAM could not initialize OpenGL. Switching to the Legacy 2D canvas.")
+                    app.is_legacy = True
+                    return super().on_plotcanvas_setup(container)
+
             def final_save(app):
                 app.host.leave()
 
