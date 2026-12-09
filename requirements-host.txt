@@ -1,7 +1,7 @@
 # The embedded application uses FreeCAD's PySide; do not install PyQt5 here.
 # Shapely 1.8 preserves original mutable/iterable geometry semantics.
 Shapely==1.8.5.post1
-numpy>=1.23,<2.5
+numpy>=1.23,<2.6
 matplotlib>=3.5,<4
 rtree>=1,<2
 lxml

@@ -7,7 +7,7 @@ which would introduce another Qt binding into FreeCAD.
 
 `flatcam_host/dependencies.py` checks dependencies before importing the original
 application. Activation never runs pip or changes installed packages. Private
-packages, when used, belong in `FlatCAMWorkbench/deps`.
+packages, when used, belong in the installed workbench’s `deps` directory.
 
 ## Match FreeCAD's Python
 
@@ -29,12 +29,14 @@ Otherwise, select a matching interpreter whose numerical packages also match
 the FreeCAD environment. Do not run an arbitrary system Python and assume it
 matches an AppImage, application bundle, or Windows installation.
 
-Run the helper from the extracted `FlatCAMWorkbench` directory, with FreeCAD
-closed. Examples with deliberately explicit interpreter paths:
+Run the helper from the installed workbench directory with FreeCAD closed. Examples with deliberately explicit interpreter paths:
 
 ```bash
 # Linux: /usr/bin/python3 was the matching interpreter in the tested environment.
 /usr/bin/python3 tools/install_dependencies.py --pip-python python3
+
+# Linux: extracted FreeCAD 26.3 AppImage with its bundled Python.
+/path/to/AppDir/AppRun python tools/install_dependencies.py
 
 # macOS: substitute the matching interpreter for your FreeCAD distribution.
 /path/to/matching/python3 tools/install_dependencies.py

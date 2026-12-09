@@ -2,7 +2,7 @@
 
 **Turn Gerber and Excellon files into PCB milling and drilling jobs inside FreeCAD.**
 
-This workbench runs **FlatCAM 8.994 Beta** in a FreeCAD document tab, with FlatCAM’s original tools, editors, Tcl console, preprocessors, and project format. Version 0.2.0 integrates `.FlatPrj` with FreeCAD’s main **Open**, **Save**, and **Save As** commands.
+This workbench runs **FlatCAM 8.994 Beta** in a FreeCAD document tab, with FlatCAM’s original tools, editors, Tcl console, preprocessors, and project format. The workbench integrates `.FlatPrj` with FreeCAD’s main **Open**, **Save**, and **Save As** commands.
 
 [Install](#install-with-freecad-addon-manager) · [Try the sample](#try-the-sample) · [Dependencies](DEPENDENCIES.md) · [Compatibility](VALIDATION.md) · [Report an issue](https://github.com/qdaicho/flatcam-freecad/issues)
 
@@ -31,7 +31,7 @@ This workbench runs **FlatCAM 8.994 Beta** in a FreeCAD document tab, with FlatC
    /path/to/matching/python tools/install_dependencies.py
    ```
 
-   See the [dependency guide](DEPENDENCIES.md) for AppImage, Tcl/Tk, and GEOS details. The helper installs into the workbench’s `deps` folder and uses FreeCAD’s existing Qt binding. Skip this step if all compatible dependencies are already available to FreeCAD.
+   For an extracted Linux AppImage that includes a Python launcher, run `/path/to/AppDir/AppRun python tools/install_dependencies.py`. See the [dependency guide](DEPENDENCIES.md) for Tcl/Tk and GEOS details. The helper installs into the workbench’s `deps` folder and uses FreeCAD’s existing Qt binding. Skip this step if all compatible dependencies are already available to FreeCAD.
 5. Restart FreeCAD and choose **FlatCAM Original** from the workbench selector.
 
 <details>
@@ -68,7 +68,8 @@ Hosted settings and custom preprocessors live under `FreeCAD.getUserAppDataDir()
 
 ## Compatibility and source
 
-- The supplied native validation covers Linux x86-64, FreeCAD 1.0, and PySide2/Qt 5. See the [validation report](VALIDATION.md) for the tested PCB workflows, the inherited Tcl polygon issue, and the scope of the isolated Qt 6 checks.
+- On Linux x86-64 with FreeCAD 26.3.0, Addon Manager installed the workbench from GitHub, the dependency helper installed against Python 3.13 and NumPy 2.5.3, and FreeCAD opened the bundled project with all five objects.
+- See the [validation report](VALIDATION.md) for the original FreeCAD 1.0 / Qt 5 PCB workflow tests and the inherited Tcl polygon issue.
 - The default is the original Legacy 2D Matplotlib canvas. The optional 3D canvas requires a working Qt/OpenGL environment.
 - The [original FlatCAM source](https://bitbucket.org/jpcgt/flatcam) is pinned at `ebf5cb9e3094362c4b0774a54cf119559c02211d`. The [compatibility patch](UPSTREAM_CHANGES.patch), [source hashes](provenance.json), and [host integration](flatcam_host/) document how it runs inside FreeCAD.
 - Distributed under the [MIT license](LICENSE), with the upstream notices retained.
